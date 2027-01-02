@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import Badge88 from "./Badge88.astro";
 import { getFooterLinks } from "@/utils/footer";
 import { useTranslations, useLocale } from "@/i18n";
+import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
 
 type Props = HTMLAttributes<"footer"> & { hCard?: boolean };
@@ -26,7 +27,19 @@ const { credit, badges, pages, legal, source } = await getFooterLinks(locale, {
       <ul>
         {pages.map(link => (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href={link.href}>
+              {link.icon && (
+                <img
+                  class="footer-link-icon"
+                  src={getAssetPath(link.icon)}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              {link.label}
+            </a>
           </li>
         ))}
         {legal.length > 0 && (
@@ -34,7 +47,19 @@ const { credit, badges, pages, legal, source } = await getFooterLinks(locale, {
             <ul class="footer-inline" aria-label={t.footer.legal}>
               {legal.map(link => (
                 <li>
-                  <a href={link.href}>{link.label}</a>
+                  <a href={link.href}>
+                    {link.icon && (
+                      <img
+                        class="footer-link-icon"
+                        src={getAssetPath(link.icon)}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>

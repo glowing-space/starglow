@@ -13,8 +13,8 @@ const state = vi.hoisted(() => ({
     button: { icon: "sparkle", label: "" },
     footer: {
       credit: true,
-      links: [] as { label: string; href: string }[],
-      legal: [] as { label: string; href: string }[],
+      links: [] as { label: string; href: string; icon?: string }[],
+      legal: [] as { label: string; href: string; icon?: string }[],
     },
   },
 }));
@@ -43,12 +43,14 @@ beforeEach(() => {
 describe("getFooterLinks", () => {
   it("lists contact, small web and footer.links as pages", async () => {
     state.config.webrings = [{ name: "Ring", url: "https://ring.example/" }];
-    state.config.footer.links = [{ label: "uses", href: "/uses/" }];
+    state.config.footer.links = [
+      { label: "uses", href: "/uses/", icon: "/icons/uses.svg" },
+    ];
     const { pages, legal } = await footer();
     expect(pages).toEqual([
       { label: "contact", href: "/contact/" },
       { label: "small web", href: "/small-web/" },
-      { label: "uses", href: "/uses/" },
+      { label: "uses", href: "/uses/", icon: "/icons/uses.svg" },
     ]);
     expect(legal).toEqual([]);
   });
@@ -56,13 +58,13 @@ describe("getFooterLinks", () => {
   it("keeps footer.legal apart from the pages", async () => {
     state.contact = false;
     state.config.footer.legal = [
-      { label: "impressum", href: "/impressum/" },
+      { label: "impressum", href: "/impressum/", icon: "/icons/doc.svg" },
       { label: "terms", href: "https://legal.example/terms" },
     ];
     const { pages, legal } = await footer();
     expect(pages).toEqual([]);
     expect(legal).toEqual([
-      { label: "impressum", href: "/impressum/" },
+      { label: "impressum", href: "/impressum/", icon: "/icons/doc.svg" },
       { label: "terms", href: "https://legal.example/terms" },
     ]);
   });

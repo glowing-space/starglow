@@ -64,16 +64,42 @@ describe("config schema", () => {
 
   it("takes footer page and legal links in the same shape", () => {
     const link = { label: "impressum", href: "/impressum/" };
+    const legal = {
+      label: "privacy",
+      href: "/privacy/",
+      icon: "/icons/shield.svg",
+    };
     expect(
-      parseStarglowConfig({ site, footer: { links: [link], legal: [link] } })
+      parseStarglowConfig({ site, footer: { links: [link], legal: [legal] } })
         .footer
-    ).toEqual({ credit: true, links: [link], legal: [link] });
+    ).toEqual({ credit: true, links: [link], legal: [legal] });
+    expect(
+      parseStarglowConfig({
+        site,
+        footer: { links: [{ ...link, icon: "/icons/page.svg" }] },
+      }).footer.links
+    ).toEqual([{ ...link, icon: "/icons/page.svg" }]);
     expect(
       problems({ site, footer: { legal: [{ label: "", href: "/x/" }] } })
     ).toHaveLength(1);
     expect(
       problems({ site, footer: { legal: [{ label: "x", url: "/x/" }] } })[0]
     ).toMatch(/^footer\.legal\[0\]\.href: /);
+    for (const icon of [
+      "icons/shield.svg",
+      "//cdn.example/shield.svg",
+      "https://example.com/shield.svg",
+    ])
+      expect(
+        problems({
+          site,
+          footer: { legal: [{ label: "x", href: "/x/", icon }] },
+        })
+      ).toEqual([
+        expect.stringMatching(
+          /^footer\.legal\[0\]\.icon: expected a path starting with "\/"/
+        ),
+      ]);
   });
 
   it("checks the image options", () => {
