@@ -7,7 +7,7 @@ import { getContactPage, getSections } from "@/utils/content/sections";
 import { sameLinkKey } from "@/utils/sameLinkKey";
 import { SMALL_WEB_PATH, hasSmallWebPage } from "@/utils/smallWeb";
 
-type TextLink = { label: string; href: string };
+type TextLink = { label: string; href: string; icon?: string };
 
 const withBase = (href: string) =>
   /^\/(?!\/)/.test(href) ? getAssetPath(href) : href;
@@ -32,7 +32,11 @@ export async function getFooterLinks(
   };
   const textLinks = (links: TextLink[]) =>
     links
-      .map(link => ({ label: link.label, href: withBase(link.href) }))
+      .map(link => ({
+        label: link.label,
+        href: withBase(link.href),
+        ...(link.icon === undefined ? {} : { icon: link.icon }),
+      }))
       .filter(link => fresh(link.href));
 
   const credit = config.footer.credit ? STARGLOW_REPO : undefined;

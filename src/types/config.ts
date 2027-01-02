@@ -630,6 +630,14 @@ const footerLinkSchema = z.strictObject({
   label: z.string().min(1),
   /** "/impressum/", "https://..." or "mailto:...". */
   href: z.string().min(1),
+  /**
+   * An image under public/, e.g. "/icons/shield.svg", shown before the label.
+   * Self-hosted only, like a badge image. Used by: src/components/Footer.astro.
+   */
+  icon: z
+    .string()
+    .regex(/^\/(?!\/)/, { error: 'expected a path starting with "/"' })
+    .optional(),
 });
 
 export const starglowConfigSchema = z

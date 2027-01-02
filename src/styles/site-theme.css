@@ -1516,6 +1516,15 @@ body {
   padding-block: var(--s1);
 }
 
+.footer-link-icon {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  max-width: 1em;
+  max-height: 1em;
+  margin-inline-end: 0.3em;
+}
+
 .footer-base {
   display: flex;
   flex-wrap: wrap;
